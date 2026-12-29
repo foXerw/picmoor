@@ -6,6 +6,8 @@
 
 [简体中文](README.md) · [Try the gallery](https://foxerw.github.io/picmoor/) · [OnePost](https://foxerw.github.io/onepost/)
 
+**[Download the Chrome / Edge extension v1.0.0 (ZIP)](https://github.com/foXerw/picmoor/releases/download/extension-v1.0.0/PicMoor-Extension-1.0.0.zip)** · [Installation and usage](#chrome-and-edge-extension) · [Release notes](https://github.com/foXerw/picmoor/releases/tag/extension-v1.0.0)
+
 Manage public blog images on desktop or mobile. Search albums, tags and articles, copy Markdown links, review usage and recover files from trash. The demo lives in the current tab. The interface currently uses Simplified Chinese.
 
 ![Media library](docs/gallery.png)
@@ -32,7 +34,14 @@ Caddy handles certificate issuance and renewal. Open `https://YOUR-DOMAIN/admin/
 
 ## Chrome and Edge extension
 
-[Load the extension](extension/README.md) as an unpacked folder, add a self-hosted PicMoor server, public GitHub image repository or custom multipart API, and bind it to a writing site or path. Pasting an image uploads it immediately and inserts Markdown, a URL or an inline image. Use only trusted sites. For self-hosting, add the exact extension origin shown in settings to `allowedOrigins` and use the separate upload token. Upgrade older servers before configuring this origin.
+1. [Download the ZIP](https://github.com/foXerw/picmoor/releases/download/extension-v1.0.0/PicMoor-Extension-1.0.0.zip) and extract it to a folder you plan to keep. Open `chrome://extensions` or `edge://extensions` on desktop, enable **Developer mode**, click **Load unpacked** and select the folder containing `manifest.json`.
+2. Click PicMoor in the toolbar and choose **添加图床** (Add image host). Configure a self-hosted PicMoor server, a public GitHub image repository or a custom multipart API.
+3. Open your writing page and click PicMoor. Choose the site or directory, image host and output format. Enable automatic uploads and click **保存网站规则** (Save site rule). For example, choose `/onepost` and Markdown on [OnePost](https://foxerw.github.io/onepost/) to keep this rule scoped to the editor.
+4. Paste a screenshot with `Ctrl + V` or `⌘ + V`. Keep typing while PicMoor replaces the placeholder with Markdown, a URL or an inline image.
+
+**Pasting uploads the image immediately, even in an unpublished draft.** Pause the rule for private work. The extension supports standard text fields and native rich text areas. See the [configuration and compatibility guide in Chinese](extension/README.md) for details.
+
+For self-hosted PicMoor, upgrade the server, add the exact extension origin shown in **使用指南** (User guide) to `allowedOrigins`, configure a separate `uploadToken` and restart the server.
 
 ## OnePost
 

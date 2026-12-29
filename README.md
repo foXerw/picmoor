@@ -6,7 +6,9 @@
 
 [English](README.en.md) · [认证原理](docs/AUTHENTICATION.md) · [安全说明](SECURITY.md) · [部署、HTTPS 与恢复](docs/DEPLOYMENT.md) · [API 文档](docs/API.md)
 
-[打开在线图库](https://foxerw.github.io/picmoor/) · [自托管部署](server/README.md) · [OnePost 编辑器](https://foxerw.github.io/onepost/) · [Windows 客户端](client/README.md) · [Chrome / Edge 扩展](extension/README.md)
+[打开在线图库](https://foxerw.github.io/picmoor/) · [自托管部署](server/README.md) · [OnePost 编辑器](https://foxerw.github.io/onepost/) · [Windows 客户端](client/README.md)
+
+**[下载 Chrome / Edge 扩展 v1.0.0（ZIP）](https://github.com/foXerw/picmoor/releases/download/extension-v1.0.0/PicMoor-Extension-1.0.0.zip)** · [安装与使用](#浏览器扩展) · [发布说明](https://github.com/foXerw/picmoor/releases/tag/extension-v1.0.0)
 
 用浏览器管理自己的博客图片。搜索文件名、标签或文章，按相册整理，批量复制外链，从图片查到引用它的文章。桌面和手机使用同一套界面。
 
@@ -20,11 +22,18 @@
 
 已有源码副本可执行 `git remote set-url origin https://github.com/foXerw/picmoor.git`。已部署的 Docker 实例请保留原目录和 Compose 项目名，以便复用现有卷和证书。恢复脚本同时支持 `imgbed-*.tar.gz` 和 `picmoor-*.tar.gz` 备份。
 
-## 粘贴图片到博客编辑器
+## 浏览器扩展
 
-[安装 PicMoor 浏览器扩展](extension/README.md)，在 Chrome 或 Edge 中为不同网站和目录选择图床。支持自建 PicMoor、GitHub 公开仓库和自定义表单 API。粘贴截图后在原位置插入 Markdown、直链或富文本图片。仅在启用规则的网页中生效，粘贴时图片即可能公开。
+在博客编辑器里粘贴截图，PicMoor 会上传图片并在光标位置插入 Markdown、直链或富文本图片。每个网站或目录都可以选择自己的图床。
 
-使用自建服务时，请将扩展设置显示的完整 `chrome-extension://` 来源加入 `allowedOrigins`，并使用独立上传令牌。旧服务需更新后再配置。
+1. **安装。** [下载扩展 ZIP](https://github.com/foXerw/picmoor/releases/download/extension-v1.0.0/PicMoor-Extension-1.0.0.zip) 并解压到固定文件夹。用桌面版 Chrome 打开 `chrome://extensions`，或用 Edge 打开 `edge://extensions`。开启「开发者模式」，点击「加载已解压的扩展程序」，选择直接包含 `manifest.json` 的文件夹。
+2. **添加图床。** 点击工具栏中的 PicMoor →「添加图床」，选择自建 PicMoor、GitHub 公开图片仓库或自定义上传 API，填写配置并授权。详见[图床设置](extension/README.md#图床设置)。
+3. **绑定写作页。** 打开博客编辑器，点击 PicMoor，选择生效范围、图床和插入格式，开启「粘贴图片时自动上传」，点击「保存网站规则」。例如，在 [OnePost](https://foxerw.github.io/onepost/) 选择 `/onepost` 和 Markdown，同域名下的其他应用不会匹配这条规则。
+4. **粘贴截图。** 在正文按 `Ctrl + V` 或 `⌘ + V`。可以继续写作，等「传图中」被替换为图片或链接后再发布。
+
+**粘贴即上传，草稿中的图片也可能公开。** 需要保密时，在「网站规则」中暂停相应规则。扩展支持普通文本框和原生富文本区域，部分专用编辑器暂不支持。查看[网站规则示例和兼容范围](extension/README.md#网站规则示例)。
+
+自建 PicMoor 用户请先升级服务端，将扩展「使用指南」中显示的完整 `chrome-extension://` 来源加入 `allowedOrigins`，配置独立的 `uploadToken` 后重启服务。
 
 ## 选择存储方式
 
