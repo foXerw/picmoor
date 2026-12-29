@@ -92,3 +92,27 @@ func TestBrowserConfig(t *testing.T) {
 		}
 	}
 }
+
+func TestExtensionOrigin(t *testing.T) {
+	const valid = "chrome-extension://abcdefghijklmnopabcdefghijklmnop"
+	c := Default()
+	c.Token = "admin"
+	c.AllowedOrigins = []string{valid}
+	if c.Validate() == nil {
+		t.Fatal("extension requires upload token")
+	}
+	c.UploadToken = "writer"
+	if err := c.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	for _, origin := range []string{
+		valid + "/", valid + "?q", valid + ":99", valid + "a",
+		valid[:len(valid)-1], valid[:len(valid)-1] + "q",
+		"chrome-extension://*", "chrome-extension://example.org",
+	} {
+		c.AllowedOrigins = []string{origin}
+		if c.Validate() == nil {
+			t.Errorf("accepted %q", origin)
+		}
+	}
+}

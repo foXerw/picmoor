@@ -6,7 +6,7 @@
 
 [English](README.en.md) · [认证原理](docs/AUTHENTICATION.md) · [安全说明](SECURITY.md) · [部署、HTTPS 与恢复](docs/DEPLOYMENT.md) · [API 文档](docs/API.md)
 
-[打开在线图库](https://foxerw.github.io/picmoor/) · [自托管部署](server/README.md) · [OnePost 编辑器](https://foxerw.github.io/onepost/) · [Windows 客户端](client/README.md)
+[打开在线图库](https://foxerw.github.io/picmoor/) · [自托管部署](server/README.md) · [OnePost 编辑器](https://foxerw.github.io/onepost/) · [Windows 客户端](client/README.md) · [Chrome / Edge 扩展](extension/README.md)
 
 用浏览器管理自己的博客图片。搜索文件名、标签或文章，按相册整理，批量复制外链，从图片查到引用它的文章。桌面和手机使用同一套界面。
 
@@ -19,6 +19,12 @@
 请更新[在线图库书签](https://foxerw.github.io/picmoor/)。继续使用原来的图片仓库、分支和目录，无需迁移图片或重建索引。原有的 `.imgbed/` 目录、OnePost 图床配置和共享登录授权保持兼容。
 
 已有源码副本可执行 `git remote set-url origin https://github.com/foXerw/picmoor.git`。已部署的 Docker 实例请保留原目录和 Compose 项目名，以便复用现有卷和证书。恢复脚本同时支持 `imgbed-*.tar.gz` 和 `picmoor-*.tar.gz` 备份。
+
+## 粘贴图片到博客编辑器
+
+[安装 PicMoor 浏览器扩展](extension/README.md)，在 Chrome 或 Edge 中为不同网站和目录选择图床。支持自建 PicMoor、GitHub 公开仓库和自定义表单 API。粘贴截图后在原位置插入 Markdown、直链或富文本图片。仅在启用规则的网页中生效，粘贴时图片即可能公开。
+
+使用自建服务时，请将扩展设置显示的完整 `chrome-extension://` 来源加入 `allowedOrigins`，并使用独立上传令牌。旧服务需更新后再配置。
 
 ## 选择存储方式
 
@@ -76,6 +82,13 @@ go run ./cmd/imgserver -config config.yaml
 - 回收站保留图片和外链，恢复后可继续使用。自托管模式永久删除会移除磁盘文件。GitHub 模式仅从当前分支移除，历史提交、固定版本链接和缓存可能仍然可用。
 
 ## 开发与验证
+
+浏览器扩展可直接加载 `extension/`。在 Node.js 22 或更新版本运行 `node --test tests/extension.test.mjs`。集成测试使用本机临时图床和独立浏览器，在一次性测试副本中预授权回环地址。需安装 Playwright 和 Chromium，可选设置 `ONEPOST_HTML` 为本机 OnePost.html 的绝对路径。
+
+```sh
+(cd server && go build -o imgserver ./cmd/imgserver)
+node tests/extension-browser.cjs
+```
 
 两种模式共享 [静态前端](server/internal/api/web/admin)，无需构建前端。测试使用模拟 GitHub 数据和临时目录，无需提供真实令牌。浏览器测试需在 Node 环境中安装 Playwright 和 Chromium。
 

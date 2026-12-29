@@ -30,6 +30,10 @@ For existing clones, run `git remote set-url origin https://github.com/foXerw/pi
 
 Caddy handles certificate issuance and renewal. Open `https://YOUR-DOMAIN/admin/`. The installer generates separate admin and upload credentials in `runtime/config.yaml`. Keep that file private. Cross-origin uploads start disabled.
 
+## Chrome and Edge extension
+
+[Load the extension](extension/README.md) as an unpacked folder, add a self-hosted PicMoor server, public GitHub image repository or custom multipart API, and bind it to a writing site or path. Pasting an image uploads it immediately and inserts Markdown, a URL or an inline image. Use only trusted sites. For self-hosting, add the exact extension origin shown in settings to `allowedOrigins` and use the separate upload token. Upgrade older servers before configuring this origin.
+
 ## OnePost
 
 Configure the same image repository or self-hosted server in OnePost. For the hosted editor, add `https://foxerw.github.io` to allowedOrigins, recreate the app container and check the upload token in the editor. Republish existing articles to register them. Published updates replace references and hosted withdrawals remove them. Registered usage blocks deletion. Manual links from other tools may be missing. The Windows client's legacy deletion skips trash.

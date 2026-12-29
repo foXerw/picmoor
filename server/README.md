@@ -30,6 +30,8 @@ Go 实现的个人图床服务。上传、静态托管、图片处理、Token �
 
 ## 接入 OnePost 或其他浏览器编辑器
 
+使用 [PicMoor 浏览器扩展](../extension/README.md) 时，将扩展「使用指南」中显示的完整来源加入 `allowedOrigins`。格式为 `chrome-extension://` 加 32 位扩展 ID，不带路径或末尾斜杠。网页编辑器的地址与扩展来源分别配置，均使用独立于管理密钥的 `uploadToken`。
+
 1. 保留原来的存储目录和公开图片域名。在独立 HTTPS 域名后反向代理本服务，允许 OPTIONS、GET 和 POST，并给请求体预留 multipart 开销。不要把配置文件放入公开目录。
 2. 管理令牌和上传令牌分别用 `openssl rand -hex 32` 生成。配置文件仅允许服务账号读取。示例中的占位值会阻止启动。
 

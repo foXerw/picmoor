@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "PicMoor · 粘贴传图",
+  "description": "为写作网站指定图床，粘贴图片时自动上传并在原处插入 Markdown、图片或直链。",
+  "version": "1.0.0",
+  "minimum_chrome_version": "109",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": { "default_title": "PicMoor · 粘贴传图", "default_popup": "popup.html" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "background": { "service_worker": "worker.mjs", "type": "module" },
+  "permissions": ["storage", "scripting", "activeTab"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"]
+}

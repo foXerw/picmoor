@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PicMoor · 扩展设置</title>
+    <link rel="icon" href="icons/48.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="settings">
+    <aside>
+      <div class="brand"><img src="icons/128.png" alt="" />PicMoor</div>
+      <nav aria-label="扩展设置">
+        <button data-page="profiles"><i data-icon="box"></i>图床管理</button>
+        <button data-page="rules"><i data-icon="globe"></i>网站规则</button>
+        <button data-page="help"><i data-icon="book"></i>使用指南</button>
+      </nav>
+      <footer><i data-icon="lock"></i>配置仅保存在本机</footer>
+    </aside>
+    <main>
+      <section id="profiles">
+        <header>
+          <div>
+            <h1>图床管理</h1>
+            <p>设置图片上传的位置，多个网站可以共用同一个图床。</p>
+          </div>
+          <button class="primary" id="new-profile"><i data-icon="plus"></i>添加图床</button>
+        </header>
+        <div id="provider-list" class="list"></div>
+        <div id="choose">
+          <h2>选择第一个图床</h2>
+          <div class="choices">
+            <button data-kind="picmoor">
+              <img src="icons/48.png" alt="" /><strong>PicMoor</strong
+              ><span>连接自托管的 PicMoor 服务，使用独立上传令牌。</span><b>连接服务 →</b>
+            </button>
+            <button data-kind="github">
+              <i data-icon="github"></i><strong>GitHub</strong
+              ><span>将图片存入自己的公开仓库，与 PicMoor 图库共用。</span><b>设置仓库 →</b>
+            </button>
+            <button data-kind="custom">
+              <i data-icon="code"></i><strong>自定义 API</strong
+              ><span>指定表单字段、请求头和 JSON 中的图片地址。</span><b>配置接口 →</b>
+            </button>
+          </div>
+        </div>
+        <div id="next" class="note" hidden>
+          <i data-icon="globe"></i>
+          <div>
+            <strong>接下来，选择写作网站</strong>
+            <p>添加网站规则后，在对应编辑器中粘贴截图即可上传。</p>
+          </div>
+          <button data-page="rules">设置规则 →</button>
+        </div>
+        <div class="hint">
+          <i data-icon="lock"></i>
+          <p>仅在已启用的网站中处理粘贴的图片。图片一经上传就可能公开，即使文章仍是草稿。</p>
+        </div>
+      </section>
+      <section id="rules" hidden>
+        <header>
+          <div>
+            <h1>网站规则</h1>
+            <p>只在指定位置自动上传。目录规则优先于整个网站的规则。</p>
+          </div>
+          <button class="primary" id="new-rule"><i data-icon="plus"></i>添加规则</button>
+        </header>
+        <div id="rule-list" class="list"></div>
+        <div class="empty" id="no-rules">
+          <i data-icon="globe"></i>
+          <h2>还没有启用任何网站</h2>
+          <p>打开写作网站，点击浏览器工具栏中的 PicMoor，或在这里添加规则。</p>
+          <button data-page="profiles" id="need-profile">先添加图床 →</button>
+        </div>
+        <div class="hint">
+          <i data-icon="info"></i>
+          <p>
+            例如，给 https://example.com/blog 指定图床后，规则只覆盖 /blog
+            和它下面的页面。暂停这条规则也会阻止该目录使用上级规则。
+          </p>
+        </div>
+      </section>
+      <section id="help" hidden>
+        <header>
+          <div>
+            <h1>使用指南</h1>
+            <p>从剪贴板到文章，只需一次粘贴。</p>
+          </div>
+        </header>
+        <article>
+          <h2>01　选择图床</h2>
+          <p>
+            在「图床管理」连接自建 PicMoor、GitHub 或自定义
+            API。图床权限与网站权限分开授权。若取消了浏览器权限，重新编辑并保存即可。
+          </p>
+          <h2>02　绑定网站</h2>
+          <p>
+            打开博客编辑器，点击工具栏的 PicMoor
+            图标。选择图床和插入格式，启用并保存。也可在「网站规则」中填写精确的网站或目录。建议只开启写作目录，避免聊天或私人页面误传截图。
+          </p>
+          <h2>03　粘贴图片</h2>
+          <p>
+            在正文中按 Ctrl + V 或 ⌘ + V。自动识别模式下，多行文本框插入
+            Markdown，单行文本框插入直链，普通富文本区插入图片。可以继续写字，上传完成后会替换占位符。
+          </p>
+          <p>
+            仅处理顶层网页中单独粘贴的图片文件。每次最多 10 张，每张最多 10
+            MiB，图床可能另有限制。支持 PNG、JPEG、GIF 和
+            WebP。混合文本、嵌入页面及使用独立数据模型的编辑器不在支持范围内。
+          </p>
+          <h2>自建 PicMoor 的允许来源</h2>
+          <p>
+            将下方来源加入服务器配置的 allowedOrigins 列表，保留已有来源，配置独立 uploadToken
+            后重启。若提示来源格式无效，请先升级服务端。
+          </p>
+          <div class="copy-row"><code class="origin"></code><button class="copy">复制</button></div>
+          <h2>隐私与失败处理</h2>
+          <p>
+            令牌存放在本机扩展存储中，未额外加密。请勿使用管理密钥。插件不读取剪贴板历史，不记录文章引用。图片可能包含位置等元数据。清理图床前请检查站外引用。遇到网络超时请先核对图床再粘贴。
+          </p>
+        </article>
+      </section>
+    </main>
+    <dialog id="provider-dialog" aria-labelledby="provider-title">
+      <form id="provider-form">
+        <div class="title">
+          <h2 id="provider-title">添加图床</h2>
+          <button type="button" aria-label="关闭" class="close" data-close>
+            <i data-icon="close"></i>
+          </button>
+        </div>
+        <div class="tabs">
+          <label><input type="radio" name="kind" value="picmoor" checked />PicMoor</label>
+          <label><input type="radio" name="kind" value="github" />GitHub</label>
+          <label><input type="radio" name="kind" value="custom" />自定义 API</label>
+        </div>
+        <label
+          >图床名称<input name="name" required maxlength="48" placeholder="例如，个人博客图床"
+        /></label>
+        <div id="http-fields">
+          <label
+            ><span id="endpoint-label">服务地址</span
+            ><input name="endpoint" autocomplete="off" placeholder="https://img.example.com"
+          /></label>
+        </div>
+        <div id="github-fields" hidden>
+          <div class="columns">
+            <label>公开仓库<input name="repo" placeholder="用户名/blog-images" /></label>
+            <label>存储目录<input name="dir" value="images" /></label>
+          </div>
+          <small
+            >需本人拥有的已初始化公开仓库，使用默认分支。请仅为图片仓库授权 Contents
+            读写。图片与提交历史公开。</small
+          >
+        </div>
+        <div id="custom-fields" hidden>
+          <div class="columns">
+            <label>文件字段<input name="file" value="file" /></label>
+            <label>返回地址字段<input name="field" value="data.url" /></label>
+          </div>
+          <label
+            >鉴权方式<select name="auth">
+              <option value="bearer">Authorization: Bearer</option>
+              <option value="token">X-Auth-Token</option>
+              <option value="header">自定义请求头</option>
+              <option value="none">无需鉴权</option>
+            </select></label
+          >
+          <label id="header-name" hidden
+            >请求头名称<input name="header" placeholder="X-API-Key"
+          /></label>
+        </div>
+        <label id="token-field"
+          ><span id="token-label">上传令牌</span
+          ><input
+            type="password"
+            name="token"
+            autocomplete="new-password"
+            maxlength="2048"
+            placeholder="请使用专用上传令牌"
+        /></label>
+        <div id="picmoor-fields" class="tip">
+          将扩展来源加入服务端的 allowedOrigins，保存并重启服务。
+          <div class="copy-row">
+            <code class="origin"></code><button type="button" class="copy">复制</button>
+          </div>
+        </div>
+        <details id="extra-fields" hidden>
+          <summary>额外表单参数（可选）</summary>
+          <label>字符串键值对<input name="extra" placeholder='{"album":"blog"}' /></label>
+        </details>
+        <small>凭据保存在本机，未额外加密。仅向可信图床授权。</small>
+        <p class="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" data-close>取消</button><button class="primary">保存图床</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="rule-dialog" aria-labelledby="rule-title">
+      <form id="rule-form">
+        <div class="title">
+          <h2 id="rule-title">添加规则</h2>
+          <button type="button" aria-label="关闭" class="close" data-close>
+            <i data-icon="close"></i>
+          </button>
+        </div>
+        <label
+          >网站或目录<input
+            type="url"
+            required
+            name="site"
+            placeholder="https://blog.example.com/write"
+        /></label>
+        <small>包含协议和域名，可指定路径。不会匹配其他子域名。</small>
+        <div id="rule-fields"></div>
+        <p class="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" data-close>取消</button><button class="primary">保存规则</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="status" role="status" hidden></div>
+    <script type="module" src="options.mjs"></script>
+  </body>
+</html>

@@ -5,10 +5,14 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"regexp"
 	"strings"
 
 	"gopkg.in/yaml.v3"
 )
+
+// Chromium extension IDs are exactly 32 lowercase letters in a-p.
+var extensionOrigin = regexp.MustCompile(`^chrome-extension://[a-p]{32}$`)
 
 type Config struct {
 	TrustProxy            bool     `yaml:"trustProxy"`
@@ -80,10 +84,13 @@ func (c *Config) Validate() error {
 		return errors.New("allowedOrigins requires uploadToken")
 	}
 	for _, origin := range c.AllowedOrigins {
+		if extensionOrigin.MatchString(origin) {
+			continue
+		}
 		u, err := url.Parse(origin)
 		if err != nil || u.Hostname() == "" || u.User != nil || origin != u.Scheme+"://"+u.Host || strings.Contains(origin, "*") ||
 			!(u.Scheme == "https" || (u.Scheme == "http" && (u.Hostname() == "localhost" || u.Hostname() == "127.0.0.1" || u.Hostname() == "::1"))) {
-			return errors.New("expected an exact HTTPS origin without path, e.g. https://editor.example.com")
+			return errors.New("expected an exact HTTPS or chrome-extension origin without path")
 		}
 	}
 	return nil

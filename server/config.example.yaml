@@ -3,6 +3,7 @@ storageDir: "./storage"
 baseURL: "https://img.example.com"
 token: "change-me"    # 管理密钥，必须替换
 uploadToken: ""       # 用另一个随机密钥开放网页上传
+# 浏览器扩展请追加设置页显示的完整 chrome-extension:// 来源，不带末尾斜杠
 allowedOrigins: []    # 使用 OnePost 在线版时填 ["https://foxerw.github.io"]
 maxDimension: 2560
 maxSizeMB: 5

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>PicMoor · 粘贴传图</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="popup">
+    <div class="title">
+      <div class="brand"><img src="icons/48.png" alt="" />PicMoor</div>
+      <button class="close" id="manage" aria-label="扩展设置" title="扩展设置">
+        <i data-icon="settings"></i>
+      </button>
+    </div>
+    <div class="site">
+      <i data-icon="globe"></i><strong id="address"></strong
+      ><span class="badge" id="badge">未启用</span>
+    </div>
+    <div id="start" hidden>
+      <h2>为写作网站设置图床</h2>
+      <p>添加图床后，在这里开启粘贴上传。未绑定的网站不受影响。</p>
+      <button class="primary" id="setup"><i data-icon="plus"></i>添加图床</button>
+    </div>
+    <form id="popup-form" hidden>
+      <label>生效范围<select name="site"></select></label>
+      <div id="rule-fields"></div>
+      <p class="error" role="alert"></p>
+      <button class="primary" id="save">保存网站规则</button>
+    </form>
+    <script type="module" src="popup.mjs"></script>
+  </body>
+</html>
